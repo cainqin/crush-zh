@@ -1,13 +1,13 @@
 module github.com/charmbracelet/crush
 
-go 1.26.3
+go 1.26.4
 
 require (
 	charm.land/bubbles/v2 v2.1.0
 	charm.land/bubbletea/v2 v2.0.7
-	charm.land/catwalk v0.44.7
+	charm.land/catwalk v0.44.10
 	charm.land/fang/v2 v2.0.1
-	charm.land/fantasy v0.29.0
+	charm.land/fantasy v0.29.1
 	charm.land/glamour/v2 v2.0.0
 	charm.land/lipgloss/v2 v2.0.3
 	charm.land/log/v2 v2.0.0
@@ -53,7 +53,7 @@ require (
 	github.com/ncruces/go-sqlite3 v0.34.3
 	github.com/nxadm/tail v1.4.11
 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
-	github.com/posthog/posthog-go v1.13.1
+	github.com/posthog/posthog-go v1.14.0
 	github.com/pressly/goose/v3 v3.27.1
 	github.com/qjebbs/go-jsons v1.0.0-alpha.5
 	github.com/rivo/uniseg v0.4.7
