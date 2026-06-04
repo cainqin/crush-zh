@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Crush</title>
+<style>
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --border: #e5e5ea;
+  --text: #1d1d1f;
+  --text2: #86868b;
+  --primary: #0071e3;
+  --primary-hover: #0077ed;
+  --user-msg: #0071e3;
+  --user-text: #ffffff;
+  --bot-msg: #ffffff;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.header-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #0071e3, #40b4ff);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: white;
+  flex-shrink: 0;
+}
+.header-info { flex: 1; min-width: 0; }
+.header-info h1 { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.header-info p { font-size: 12px; color: var(--text2); line-height: 1.3; }
+.header-status {
+  width: 8px; height: 8px;
+  background: #34c759; border-radius: 50%;
+  flex-shrink: 0;
+}
+#chat {
+  flex: 1; overflow-y: auto;
+  padding: 16px 16px 8px;
+  display: flex; flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+.msg {
+  max-width: 82%;
+  padding: 10px 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.user {
+  background: var(--user-msg);
+  color: var(--user-text);
+  border-radius: var(--radius) var(--radius-sm) var(--radius) var(--radius-sm);
+  align-self: flex-end;
+}
+.bot {
+  background: var(--bot-msg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm) var(--radius) var(--radius-sm) var(--radius-sm);
+  align-self: flex-start;
+  box-shadow: var(--shadow);
+}
+.bot pre {
+  background: #f0f0f2;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  overflow-x: auto;
+  font-size: 13px;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+}
+.bot code {
+  background: #f0f0f2;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 13px;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+}
+.error {
+  background: #fff2f0;
+  color: #cf1322;
+  border: 1px solid #ffccc7;
+  border-radius: var(--radius-sm) var(--radius) var(--radius-sm) var(--radius-sm);
+  align-self: flex-start;
+  box-shadow: var(--shadow);
+}
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text2);
+  font-size: 14px;
+  align-self: flex-start;
+  padding: 12px 16px;
+}
+.thinking .dots { display: flex; gap: 3px; }
+.thinking .dot {
+  width: 6px; height: 6px;
+  background: #c7c7cc;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+.thinking .dot:nth-child(1) { animation-delay: -0.32s; }
+.thinking .dot:nth-child(2) { animation-delay: -0.16s; }
+@keyframes bounce { 0%,80%,100% { transform: scale(0); } 40% { transform: scale(1); } }
+.bottom {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 10px 16px;
+  flex-shrink: 0;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.bottom form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.bottom input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+.bottom input:focus { border-color: var(--primary); }
+.bottom input::placeholder { color: var(--text2); }
+.bottom button {
+  width: 40px; height: 40px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.bottom button:hover { background: var(--primary-hover); }
+.bottom button:active { transform: scale(0.95); }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-icon">🦐</div>
+  <div class="header-info">
+    <h1>Crush</h1>
+    <p>终端 AI 编程助手 · DeepSeek V4</p>
+  </div>
+  <div class="header-status"></div>
+</div>
+<div id="chat">
+  <div class="msg bot">你好！我是 Crush，一个运行在终端中的 AI 编程助手。有什么需要帮忙的吗？🤖🔥</div>
+</div>
+<div class="bottom">
+  <form id="form" autocomplete="off">
+    <input id="input" type="text" placeholder="输入消息..." autofocus>
+    <button type="submit">↑</button>
+  </form>
+</div>
+<script>
+const chat = document.getElementById('chat');
+const form = document.getElementById('form');
+const input = document.getElementById('input');
+let thinking = null;
+
+function addMsg(text, cls) {
+  if (thinking) { thinking.remove(); thinking = null; }
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.textContent = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function showThinking() {
+  if (thinking) return;
+  const d = document.createElement('div');
+  d.className = 'thinking';
+  d.innerHTML = '<div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+  thinking = d;
+}
+
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const q = input.value.trim();
+  if (!q) return;
+  addMsg(q, 'user');
+  input.value = '';
+  input.focus();
+  showThinking();
+  try {
+    const r = await fetch('/api', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({prompt: q})
+    });
+    const d = await r.json();
+    if (d.error) {
+      if (thinking) { thinking.remove(); thinking = null; }
+      addMsg(d.error, 'error');
+    } else {
+      addMsg(d.response || '(空响应)', 'bot');
+    }
+  } catch(e) {
+    const err = '连接失败: ' + e.message;
+    if (thinking) { thinking.remove(); thinking = null; }
+    addMsg(err, 'error');
+  }
+};
+</script>
+</body>
+</html>

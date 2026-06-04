@@ -1,0 +1,38 @@
+{
+  "providers": {
+    "deepseek": {
+      "name": "DeepSeek",
+      "api_key": "sk-6956f4d2050444c799ae2184b58a6392",
+      "base_url": "https://api.deepseek.com/v1",
+      "type": "openai",
+      "models": [
+        {
+          "id": "deepseek-v4-flash",
+          "name": "DeepSeek V4 Flash",
+          "context_window": 1000000,
+          "default_max_tokens": 8192
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "context_window": 1000000,
+          "default_max_tokens": 8192
+        }
+      ]
+    }
+  },
+  "models": {
+    "large": {
+      "provider": "deepseek",
+      "model": "deepseek-v4-flash"
+    },
+    "small": {
+      "provider": "deepseek",
+      "model": "deepseek-v4-flash"
+    }
+  },
+  "ai": {
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash"
+  }
+}
